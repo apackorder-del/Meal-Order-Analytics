@@ -146,8 +146,8 @@ export default function App() {
   };
 
   const renderSection = (location: string, meals: {name: string, count: number}[], total: number, title: string) => (
-    <div key={location} className="space-y-2">
-      <div className="flex justify-end pr-2">
+    <div key={location} className="space-y-2 max-w-md mx-auto w-full">
+      <div className="flex justify-end pr-1">
         <button
           onClick={() => handleCopyImage(location)}
           disabled={copyingLoc === location}
@@ -179,7 +179,7 @@ export default function App() {
         }}
         className="bg-white rounded-xl border border-stone-200 shadow-sm overflow-hidden"
       >
-        <div className="bg-stone-800 px-6 py-3 flex justify-between items-center">
+        <div className="bg-stone-800 px-5 py-3 flex justify-between items-center">
           <h2 className="text-sm font-bold tracking-widest text-white flex items-center gap-2">
             <ClipboardList className="w-4 h-4 text-orange-400" />
             {title}
@@ -189,13 +189,14 @@ export default function App() {
           </span>
         </div>
         
-        <div className="divide-y divide-stone-100">
+        <div className="p-2 flex flex-col gap-1 bg-white">
           {meals.map((item, idx) => (
-            <div key={idx} className="px-6 py-4 flex justify-between items-center hover:bg-stone-50 transition-colors">
-              <span className="font-medium text-stone-800">{item.name}</span>
-              <div className="flex items-center gap-2">
-                <span className="text-2xl font-bold text-orange-600">{item.count}</span>
-                <span className="text-stone-400 text-sm">份</span>
+            <div key={idx} className="px-4 py-2.5 flex items-end hover:bg-stone-50 transition-colors rounded-lg">
+              <span className="font-medium text-stone-800 leading-none mb-0.5">{item.name}</span>
+              <div className="flex-grow mx-3 border-b-2 border-dashed border-stone-200 mb-1.5 opacity-70"></div>
+              <div className="flex items-baseline gap-1.5 leading-none">
+                <span className="text-xl font-bold text-orange-600">{item.count}</span>
+                <span className="text-stone-400 text-xs font-medium">份</span>
               </div>
             </div>
           ))}
@@ -211,7 +212,7 @@ export default function App() {
         <header className="border-b border-stone-200 pb-6">
           <h1 className="text-2xl font-bold flex items-center gap-2">
             <Utensils className="w-6 h-6 text-orange-600" />
-            餐點數量統計
+            餐點數量統計20260921
           </h1>
           <p className="text-stone-500 text-sm mt-1">精確計算每一項餐點的總份數或依樓層分組</p>
         </header>
@@ -278,7 +279,7 @@ export default function App() {
           <div className="space-y-8">
             {mealStats.totalItems > 0 ? (
               <>
-                <div className="flex justify-end">
+                <div className="flex justify-end max-w-md mx-auto w-full pr-1">
                   <span className="text-xs font-bold bg-orange-100 text-orange-700 px-3 py-1 rounded-full shadow-sm">
                     全公司總計: {mealStats.totalItems} 份
                   </span>
